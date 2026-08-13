@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Dash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+
+    <div class="hud">
+        <div class="logo">NEON<span>DASH</span></div>
+
+        <div class="progress-wrap">
+            <div id="progress"></div>
+        </div>
+
+        <div id="percent">0%</div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="startScreen" class="screen">
+        <div class="panel">
+            <div class="cube-icon">◆</div>
+            <h1>NEON DASH</h1>
+            <p>Прыгай. Избегай препятствий. Дойди до конца.</p>
+
+            <button id="play">ИГРАТЬ</button>
+
+            <small>SPACE / ЛКМ — прыжок</small>
+        </div>
+    </div>
+
+    <div id="deathScreen" class="screen hidden">
+        <div class="panel">
+            <div class="death-icon">✦</div>
+            <h1>РАЗБИЛСЯ</h1>
+
+            <p>Твой прогресс</p>
+            <strong id="deathPercent">0%</strong>
+
+            <button id="restart">ЗАНОВО</button>
+        </div>
+    </div>
+
+    <div id="winScreen" class="screen hidden">
+        <div class="panel">
+            <div class="win-icon">★</div>
+            <h1>УРОВЕНЬ ПРОЙДЕН!</h1>
+            <p>Ты добрался до конца.</p>
+
+            <button id="again">ИГРАТЬ ЕЩЁ</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

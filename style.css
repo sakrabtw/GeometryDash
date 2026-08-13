@@ -1,0 +1,290 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #050711;
+    font-family: Arial, Helvetica, sans-serif;
+    user-select: none;
+}
+
+#game {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080b18;
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ================= HUD ================= */
+
+.hud {
+    position: absolute;
+    z-index: 20;
+
+    top: 22px;
+    left: 35px;
+    right: 35px;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    pointer-events: none;
+}
+
+.logo {
+    width: 150px;
+
+    color: white;
+
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #00eaff;
+}
+
+.progress-wrap {
+    flex: 1;
+
+    height: 8px;
+
+    background: rgba(255,255,255,0.1);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #00eaff,
+        #7b5cff
+    );
+
+    box-shadow:
+        0 0 15px #00eaff;
+
+    transition: width 0.08s linear;
+}
+
+#percent {
+    width: 55px;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    text-align: right;
+}
+
+
+/* ================= SCREENS ================= */
+
+.screen {
+    position: absolute;
+    z-index: 30;
+
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,234,255,0.09),
+            rgba(0,0,0,0.65) 60%
+        );
+
+    backdrop-filter: blur(5px);
+}
+
+.hidden {
+    display: none;
+}
+
+.panel {
+    width: min(500px, 90%);
+
+    padding: 45px;
+
+    text-align: center;
+
+    border-radius: 24px;
+
+    background: rgba(9,13,30,0.94);
+
+    border: 1px solid rgba(0,234,255,0.25);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,0.5),
+        inset 0 0 40px rgba(0,234,255,0.03);
+}
+
+.panel h1 {
+    color: white;
+
+    font-size: clamp(34px, 5vw, 55px);
+
+    font-weight: 1000;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 20px rgba(0,234,255,0.5);
+}
+
+.panel p {
+    color: #8991ab;
+
+    margin-bottom: 30px;
+
+    line-height: 1.5;
+}
+
+.panel small {
+    display: block;
+
+    margin-top: 18px;
+
+    color: #596078;
+
+    font-size: 12px;
+}
+
+
+/* ================= ICON ================= */
+
+.cube-icon,
+.death-icon,
+.win-icon {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 16px;
+
+    font-size: 40px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #00eaff,
+        #635bff
+    );
+
+    box-shadow:
+        0 0 40px rgba(0,234,255,0.35);
+}
+
+.death-icon {
+    background: linear-gradient(
+        135deg,
+        #ff3978,
+        #ff5c36
+    );
+
+    box-shadow:
+        0 0 40px rgba(255,50,100,0.35);
+}
+
+.win-icon {
+    background: linear-gradient(
+        135deg,
+        #00eaff,
+        #00ff95
+    );
+}
+
+
+/* ================= BUTTON ================= */
+
+button {
+    width: 210px;
+
+    padding: 16px 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #00dfff,
+        #665cff
+    );
+
+    font-size: 16px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,220,255,0.2);
+
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 15px 40px rgba(0,220,255,0.4);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#deathPercent {
+    display: block;
+
+    margin-top: -20px;
+    margin-bottom: 25px;
+
+    color: #ff4f82;
+
+    font-size: 32px;
+}
